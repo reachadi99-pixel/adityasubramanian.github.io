@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aditya Subramanian - Professional Profile</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .cv-wrapper {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.05) 10px,
+                rgba(255,255,255,0.05) 20px
+            );
+            animation: slide 20s linear infinite;
+        }
+
+        @keyframes slide {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .name {
+            font-size: 3em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .title {
+            font-size: 1.3em;
+            margin-bottom: 5px;
+            opacity: 0.9;
+        }
+
+        .student-id {
+            font-size: 1em;
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95em;
+        }
+
+        .contact-item i {
+            width: 20px;
+            text-align: center;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 0;
+            min-height: 600px;
+        }
+
+        .sidebar {
+            background: linear-gradient(180deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 40px 30px;
+            border-right: 1px solid #dee2e6;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: #764ba2;
+        }
+
+        .education-item, .experience-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 4px solid #667eea;
+        }
+
+        .education-item:hover, .experience-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .item-header {
+            display: flex;
+            justify-content: between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .item-title {
+            font-weight: 700;
+            color: #2c3e50;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .item-subtitle {
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .item-duration {
+            color: #666;
+            font-size: 0.9em;
+            background: #f8f9fa;
+            padding: 4px 12px;
+            border-radius: 20px;
+            margin-left: auto;
+        }
+
+        .item-details {
+            color: #555;
+            font-size: 0.95em;
+        }
+
+        .achievement-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .achievement-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            color: #555;
+        }
+
+        .achievement-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border-top: 4px solid #667eea;
+        }
+
+        .skill-category h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        .sidebar-section {
+            margin-bottom: 35px;
+        }
+
+        .sidebar-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .sidebar-item {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .sidebar-item h4 {
+            color: #2c3e50;
+            font-size: 1em;
+            margin-bottom: 5px;
+        }
+
+        .sidebar-item p {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 3px;
+        }
+
+        .print-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 50%;
+            font-size: 1.2em;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .print-button:hover {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .name {
+                font-size: 2em;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            .header, .sidebar, .content {
+                padding: 20px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .cv-wrapper {
+                box-shadow: none;
+                border-radius: 0;
+            }
+            
+            .print-button {
+                display: none;
+            }
+            
+            .header::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="cv-wrapper">
+            <header class="header">
+                <div class="header-content">
+                    <h1 class="name">Aditya Subramanian</h1>
+                    <p class="title">MBA Student | Data Analytics & Consulting Professional</p>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>reachadi99@gmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+91 9742529108</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fab fa-linkedin"></i>
+                            <span>linkedin.com/in/aditya-subramanian99</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Mumbai, India</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="main-content">
+                <aside class="sidebar">
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title">Education</h3>
+                        
+                        <div class="sidebar-item">
+                            <h4>MBA</h4>
+                            <p><strong>BITS School of Management</strong></p>
+                            <p>Mumbai | 2026 (Pursuing)</p>
+                        </div>
+                        
+                        <div class="sidebar-item">
+                            <h4>B.E. Mechanical Engineering</h4>
+                            <p><strong>RV College of Engineering</strong></p>
+                            <p>Bangalore | 2021 | 8.53/10</p>
+                        </div>
+                        
+                        <div class="sidebar-item">
+                            <h4>Grade 12 (CBSE)</h4>
+                            <p><strong>CMR National Public School</strong></p>
+                            <p>Bangalore | 2017 | 94.2%</p>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title">Certifications</h3>
+                        
+                        <div class="sidebar-item">
+                            <h4>Azure Data Engineer Associate</h4>
+                            <p>Microsoft | 2021-2022</p>
+                        </div>
+                        
+                        <div class="sidebar-item">
+                            <h4>Data Science Program</h4>
+                            <p>Great Learning | 2021</p>
+                        </div>
+                        
+                        <div class="sidebar-item">
+                            <h4>German A1 Certification</h4>
+                            <p>Goethe Institut | 2019</p>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title">Academic Achievements</h3>
+                        
+                        <div class="sidebar-item">
+                            <h4>Top 6.19 Percentile</h4>
+                            <p>CBSE Grade 12 (2017)</p>
+                            <p>Among 10.20L candidates</p>
+                        </div>
+                        
+                        <div class="sidebar-item">
+                            <h4>Top 3.36 Percentile</h4>
+                            <p>COMEDK UGET 2017</p>
+                            <p>Among 50K+ candidates</p>
+                        </div>
+                    </div>
+                </aside>
+
+                <main class="content">
+                    <section class="section">
+                        <h2 class="section-title">Professional Experience</h2>
+                        
+                        <div class="experience-item">
+                            <div class="item-header">
+                                <div>
+                                    <div class="item-title">Imagineer</div>
+                                    <div class="item-subtitle">Fractal Analytics</div>
+                                </div>
+                                <div class="item-duration">Jul 2021 - Sep 2023</div>
+                            </div>
+                            <ul class="achievement-list">
+                                <li>Consulted for a Fortune 500 FMCG firm (market cap: $143B) on building a portfolio simplification tool</li>
+                                <li>Achieved client NPS score of 8/10 resulting in operational savings of over €50M across the project</li>
+                                <li>Awarded 'Client Champion' (3/60+ employees) for client-focused attitude & proactive need anticipation</li>
+                                <li>Delivered €15M cost savings through end-to-end engagement for 3 global markets with 60+ countries</li>
+                                <li>Managed 10+ global stakeholders as the youngest member of the client-facing functional consulting team</li>
+                                <li>Reduced processing error rate by 40% by creating & scheduling Azure Data Factory ETL data pipelines</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section class="section">
+                        <h2 class="section-title">Summer Internship</h2>
+                        
+                        <div class="experience-item">
+                            <div class="item-header">
+                                <div>
+                                    <div class="item-title">Sales & Marketing Intern</div>
+                                    <div class="item-subtitle">Birla White | Aditya Birla Group Leadership Programs</div>
+                                </div>
+                                <div class="item-duration">Apr 2025 - May 2025</div>
+                            </div>
+                            <ul class="achievement-list">
+                                <li>Activated 236 diverse touchpoints across the value chain, including 140 focused stakeholder engagements</li>
+                                <li>Executed 13 in-person pitches and opened 21 active leads, including a potential 50 MT cross-sell prospect</li>
+                                <li>Validated strategic fit for a ₹74.9M opportunity by aligning product capabilities with stakeholder requirements</li>
+                                <li>Benchmarked offering against 9 global & domestic competitors to guide pricing & positioning strategy</li>
+                            </ul>
+                        </div>
+
+                        <div class="experience-item">
+                            <div class="item-header">
+                                <div>
+                                    <div class="item-title">Marketing Intern</div>
+                                    <div class="item-subtitle">Cytiva</div>
+                                </div>
+                                <div class="item-duration">Jun 2020 - Jul 2020</div>
+                            </div>
+                            <ul class="achievement-list">
+                                <li>Segmented a new life sciences market across 4 distinct parameters to evaluate trends across each segment</li>
+                                <li>Recommended 9 high-value market segments as targets through market research and segmentation insights</li>
+                                <li>Identified 10 key equipment/technologies needed for market entry by evaluating gaps in Cytiva's portfolio</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section class="section">
+                        <h2 class="section-title">Technical Skills</h2>
+                        <div class="skills-grid">
+                            <div class="skill-category">
+                                <h4>Cloud Platform</h4>
+                                <div class="skill-tags">
+                                    <span class="skill-tag">Microsoft Azure</span>
+                                </div>
+                            </div>
+                            <div class="skill-category">
+                                <h4>Data & Analytics</h4>
+                                <div class="skill-tags">
+                                    <span class="skill-tag">SQL</span>
+                                    <span class="skill-tag">PySpark</span>
+                                    <span class="skill-tag">Python</span>
+                                </div>
+                            </div>
+                            <div class="skill-category">
+                                <h4>Business Intelligence</h4>
+                                <div class="skill-tags">
+                                    <span class="skill-tag">Tableau</span>
+                                    <span class="skill-tag">Power BI</span>
+                                </div>
+                            </div>
+                            <div class="skill-category">
+                                <h4>Product Development</h4>
+                                <div class="skill-tags">
+                                    <span class="skill-tag">Figma</span>
+                                    <span class="skill-tag">Agile</span>
+                                    <span class="skill-tag">Jira</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="section">
+                        <h2 class="section-title">Leadership & Extracurricular</h2>
+                        
+                        <div class="experience-item">
+                            <div class="item-header">
+                                <div>
+                                    <div class="item-title">Alumni Relations Committee</div>
+                                    <div class="item-subtitle">BITSoM</div>
+                                </div>
+                                <div class="item-duration">2025</div>
+                            </div>
+                            <ul class="achievement-list">
+                                <li>Hosted BITSoM's inaugural alumni mixer with BITSAA, engaging over 60 alumni & C-suite leaders</li>
+                                <li>Launched BITSoM's first alumni mentorship initiative, pairing 90+ students with alumni for career support</li>
+                            </ul>
+                        </div>
+
+                        <div class="experience-item">
+                            <div class="item-header">
+                                <div>
+                                    <div class="item-title">Sports Club</div>
+                                    <div class="item-subtitle">BITSoM</div>
+                                </div>
+                                <div class="item-duration">2025</div>
+                            </div>
+                            <ul class="achievement-list">
+                                <li>Organised annual tournaments (chess, cricket, basketball, football) with 300+ student participants</li>
+                                <li>Conducted selection trials for BITSoM's athletics and badminton teams for 3+ inter-college tournaments</li>
+                            </ul>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <button class="print-button" onclick="window.print()" title="Print CV">
+        <i class="fas fa-print"></i>
+    </button>
+</body>
+</html>
